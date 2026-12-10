@@ -225,3 +225,9 @@ def test_add_donor_normalizes_group_format(conn):
 def test_add_request_rejects_nonpositive_units(conn):
     with pytest.raises(ValueError, match="[Pp]ositive"):
         db.add_request(conn, "O-", 0, 3, "Hosp", 0, 0)
+
+
+def test_distance_is_euclidean_and_symmetric():
+    assert matcher.distance(0, 0, 3, 4) == pytest.approx(5.0)
+    assert matcher.distance(3, 4, 0, 0) == pytest.approx(5.0)
+    assert matcher.distance(1.5, -2.0, 1.5, -2.0) == 0.0

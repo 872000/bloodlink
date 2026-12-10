@@ -41,6 +41,7 @@ def is_eligible(donor, today: date | None = None) -> bool:
 
 
 def distance(ax, ay, bx, by) -> float:
+    """Euclidean distance between two (x, y) points, in registry units."""
     return math.hypot(ax - bx, ay - by)
 
 
